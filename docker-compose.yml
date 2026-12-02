@@ -1,0 +1,38 @@
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: portfolio
+      MYSQL_USER: portfolio
+      MYSQL_PASSWORD: secret
+      MYSQL_ROOT_PASSWORD: rootsecret
+    volumes:
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uportfolio", "-psecret"]
+      interval: 5s
+      retries: 20
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    environment:
+      DB_HOST: db
+      DB_USER: portfolio
+      DB_PASSWORD: secret
+      DB_NAME: portfolio
+      JWT_SECRET: change-this-to-a-long-random-string
+      ADMIN_EMAIL: nurbd830@gmail.com
+      ADMIN_PASSWORD: ChangeMe123!
+    volumes:
+      - uploads:/app/server/uploads
+
+volumes:
+  dbdata:
+  uploads:
