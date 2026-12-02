@@ -4,6 +4,20 @@ import Icon from '../icons.jsx';
 import LanternNav, { LanternLamp } from '../Lantern.jsx';
 import './site.css';
 
+// Fixed wording on the site, each editable in Admin → Profile & site → Buttons & labels.
+const TEXT_DEFAULTS = {
+  ctaPrimary: 'See my work',
+  ctaSecondary: 'Write to me',
+  resumeLabel: 'Résumé',
+  statYearsLabel: 'Years building',
+  statTeamsLabel: 'Teams',
+  statProjectsLabel: 'Projects',
+  aboutCardTitle: 'Particulars',
+  contactButton: 'Seal & send',
+  contactSuccess: 'Your letter is on its way. I will reply soon.',
+};
+const t = (s, key) => (s[key] && String(s[key]).trim()) || TEXT_DEFAULTS[key];
+
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
 const roman = (i) => ROMAN[i] ?? String(i + 1);
 const pad = (n) => String(n).padStart(2, '0');
@@ -99,12 +113,12 @@ function Hero({ s, stats }) {
         <p className="hero-intro reveal">{s.heroIntro}</p>
         <div className="hero-actions reveal">
           <a className="btn btn-brass" href="#projects" data-jump="projects">
-            See my work <Icon name="arrow" size={16} />
+            {t(s, 'ctaPrimary')} <Icon name="arrow" size={16} />
           </a>
-          <a className="btn btn-ghost" href="#contact" data-jump="contact">Write to me</a>
+          <a className="btn btn-ghost" href="#contact" data-jump="contact">{t(s, 'ctaSecondary')}</a>
           {s.resumeUrl ? (
             <a className="btn btn-link" href={s.resumeUrl} target="_blank" rel="noreferrer">
-              <Icon name="file" size={16} /> Résumé
+              <Icon name="file" size={16} /> {t(s, 'resumeLabel')}
             </a>
           ) : null}
         </div>
@@ -118,7 +132,7 @@ function Hero({ s, stats }) {
         </dl>
       </div>
       <Seal
-        text={[s.role, ...(s.tagline || '').split('·')].map((t) => t?.trim()).filter(Boolean).join(' · ')}
+        text={s.sealText || [s.role, ...(s.tagline || '').split('·')].map((x) => x?.trim()).filter(Boolean).join(' · ')}
         avatar={s.avatar}
         monogram={s.monogram || (s.name || 'N A').split(' ').map((w) => w[0]).slice(-2).join('')}
       />
@@ -146,7 +160,7 @@ function About({ s }) {
         ))}
       </div>
       <aside className="card particulars reveal">
-        <h3>Particulars</h3>
+        <h3>{t(s, 'aboutCardTitle')}</h3>
         <ul>
           {facts.map(([icon, k, v, href]) => (
             <li key={k}>
@@ -299,7 +313,7 @@ function Contact({ s }) {
     setState({ status: 'sending', msg: '' });
     try {
       await api('/api/contact', { method: 'POST', body: form });
-      setState({ status: 'sent', msg: 'Your letter is on its way. I will reply soon.' });
+      setState({ status: 'sent', msg: t(s, 'contactSuccess') });
       setForm({ name: '', email: '', subject: '', body: '', website: '' });
     } catch (err) {
       setState({ status: 'error', msg: err.message });
@@ -318,7 +332,7 @@ function Contact({ s }) {
         </ul>
       </div>
       <form className="letter reveal" onSubmit={submit}>
-        <p className="letter-salute">Dear {first},</p>
+        <p className="letter-salute">{s.contactGreeting || `Dear ${first},`}</p>
         <div className="letter-grid">
           <label>
             <span>Your name</span>
@@ -344,7 +358,7 @@ function Contact({ s }) {
           <p className={`letter-status ${state.status}`} role="status">{state.msg}</p>
           <button className="btn btn-seal" disabled={state.status === 'sending'}>
             <span className="wax" aria-hidden="true">{(s.monogram || 'N').slice(0, 1)}</span>
-            {state.status === 'sending' ? 'Sealing…' : 'Seal & send'}
+            {state.status === 'sending' ? 'Sending…' : t(s, 'contactButton')}
           </button>
         </div>
       </form>
@@ -360,7 +374,18 @@ export default function Site() {
   const lock = useRef(0);
 
   useEffect(() => {
-    api('/api/site').then(setData).catch((e) => setError(e.message));
+    const load = () => api('/api/site').then(setData).catch((e) => setError(e.message));
+    load();
+    const onVisible = () => document.visibilityState === 'visible' && load();
+    document.addEventListener('visibilitychange', onVisible);
+    window.addEventListener('focus', load);
+    let bc;
+    try { bc = new BroadcastChannel('lantern'); bc.onmessage = load; } catch {}
+    return () => {
+      document.removeEventListener('visibilitychange', onVisible);
+      window.removeEventListener('focus', load);
+      bc?.close();
+    };
   }, []);
 
   const s = data?.settings ?? {};
@@ -432,9 +457,9 @@ export default function Site() {
   if (!data) return <div className="boot"><LanternLamp className="boot-lamp" /><p>Lighting the lamp…</p></div>;
 
   const stats = [
-    ['Years building', s.yearsExperience || `${data.experiences.length}+`],
-    ['Teams', pad(data.experiences.length)],
-    ['Projects', pad(data.projects.length)],
+    [t(s, 'statYearsLabel'), s.yearsExperience || `${data.experiences.length}+`],
+    [t(s, 'statTeamsLabel'), s.statTeams || pad(data.experiences.length)],
+    [t(s, 'statProjectsLabel'), s.statProjects || pad(data.projects.length)],
   ];
 
   const body = {
@@ -466,7 +491,7 @@ export default function Site() {
           onSelect={go}
           orientation={desktop ? 'vertical' : 'horizontal'}
         />
-        <p className="rail-foot">{s.location}</p>
+        <p className="rail-foot">{s.sidebarNote ?? s.location}</p>
       </aside>
 
       <main className="pages">

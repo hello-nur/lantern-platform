@@ -159,6 +159,26 @@ export const SETTINGS_GROUPS = [
     ],
   },
   {
+    title: 'Buttons & labels',
+    note: 'Wording used around the site. Leave a field empty to use the default shown in grey.',
+    fields: [
+      { name: 'ctaPrimary', label: 'Main button', placeholder: 'See my work', half: true },
+      { name: 'ctaSecondary', label: 'Second button', placeholder: 'Write to me', half: true },
+      { name: 'resumeLabel', label: 'Résumé link', placeholder: 'Résumé', half: true },
+      { name: 'sealText', label: 'Text around your photo', placeholder: 'Software Engineer · Full-Stack · Microservices · Cloud', half: true },
+      { name: 'statYearsLabel', label: 'Stat 1 label', placeholder: 'Years building', half: true },
+      { name: 'statTeams', label: 'Stat 2 number', placeholder: 'Auto: number of roles', half: true },
+      { name: 'statTeamsLabel', label: 'Stat 2 label', placeholder: 'Teams', half: true },
+      { name: 'statProjects', label: 'Stat 3 number', placeholder: 'Auto: number of projects', half: true },
+      { name: 'statProjectsLabel', label: 'Stat 3 label', placeholder: 'Projects', half: true },
+      { name: 'aboutCardTitle', label: 'About card title', placeholder: 'Particulars', half: true },
+      { name: 'contactGreeting', label: 'Contact form greeting', placeholder: 'Dear Nur,', half: true },
+      { name: 'contactButton', label: 'Contact button', placeholder: 'Seal & send', half: true },
+      { name: 'contactSuccess', label: 'Message after sending', placeholder: 'Your letter is on its way. I will reply soon.' },
+      { name: 'sidebarNote', label: 'Sidebar footer line', placeholder: 'Mohammadpur, Dhaka 1207' },
+    ],
+  },
+  {
     title: 'Search & footer',
     fields: [
       { name: 'siteTitle', label: 'Browser tab title' },

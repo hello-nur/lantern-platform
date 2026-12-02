@@ -24,10 +24,6 @@ lantern-platform/
 └─ package.json       root scripts
 ```
 
-## Preview build (no server needed)
-
-`npm --prefix client run build:demo` builds a static copy into `client/dist-demo/` that runs entirely in the browser: the content is bundled from `client/src/demo-data.json`, and admin edits are saved in that browser's local storage. Open the admin with `#admin` at the end of the URL. Use it to show the design anywhere without a server; the real site uses the NestJS API and MySQL.
-
 ## Push to GitHub
 
 ```bash

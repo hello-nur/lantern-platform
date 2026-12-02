@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
-import { api, auth, DEMO, SITE_TARGET, SITE_URL } from '../api.js';
+import { api, auth, SITE_TARGET, SITE_URL } from '../api.js';
 import Icon from '../icons.jsx';
 import LanternNav, { LanternLamp } from '../Lantern.jsx';
 import { Toast } from './Fields.jsx';
@@ -131,12 +131,6 @@ export default function Admin() {
         />
       </aside>
       <main className="amain">
-        {DEMO ? (
-          <p className="demo-bar">
-            Preview mode: your edits are saved in this browser only.
-            <button className="abtn abtn-quiet" onClick={async () => { (await import('../demo.js')).resetDemo(); location.reload(); }}>Reset content</button>
-          </p>
-        ) : null}
         <Routes>
           <Route index element={<Dashboard notify={notify} admin={admin} />} />
           <Route path="settings" element={<SettingsPage notify={notify} />} />

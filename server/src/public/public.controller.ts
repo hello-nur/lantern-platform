@@ -1,4 +1,4 @@
-import { BadRequestException, Body, Controller, Get, HttpException, HttpStatus, Post, Req } from '@nestjs/common';
+import { BadRequestException, Body, Controller, Get, Header, HttpException, HttpStatus, Post, Req } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import {
@@ -31,6 +31,7 @@ export class PublicController {
 
   /** Everything the public site needs, in one request. */
   @Get('site')
+  @Header('Cache-Control', 'no-store')
   async site() {
     const order = { sortOrder: 'ASC', id: 'ASC' } as any;
     const visible = { visible: true } as any;

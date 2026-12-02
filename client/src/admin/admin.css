@@ -191,6 +191,3 @@
   .toast { left: 16px; right: 16px; bottom: 16px; }
 }
 
-/* ---------- preview mode ---------- */
-.demo-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 0 0 22px; padding: 10px 14px; border-radius: 10px; border: 1px dashed var(--line-2); color: var(--text-2); font-size: 15px; }
-.demo-note { margin: -4px 0 4px !important; font-size: 14px; color: var(--brass-hi) !important; }

@@ -270,8 +270,6 @@
 /* ---------- footer ---------- */
 .foot { max-width: 1040px; margin: 0 auto; padding: 110px 0 60px; display: grid; justify-items: center; gap: 14px; text-align: center; color: var(--muted); font: 400 12px/1.6 var(--mono); letter-spacing: 0.06em; }
 .foot p { margin: 0; }
-.foot-admin { color: var(--brass-hi); text-decoration: none; border: 1px solid var(--line-2); padding: 10px 16px; border-radius: 999px; }
-.foot-admin:hover { color: var(--flame-hi); border-color: var(--brass); }
 .foot-lamp { width: 22px; height: 42px; opacity: 0.8; }
 
 /* ---------- tablet & phone ---------- */
