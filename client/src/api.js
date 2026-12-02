@@ -9,7 +9,13 @@ export const auth = {
   },
 };
 
-export async function api(path, { method = 'GET', body, form } = {}) {
+export const DEMO = import.meta.env.VITE_DEMO === '1';
+export const SITE_URL = DEMO ? '#home' : '/';
+export const SITE_TARGET = DEMO ? undefined : '_blank';
+
+export async function api(path, opts = {}) {
+  if (DEMO) return (await import('./demo.js')).demoApi(path, opts);
+  const { method = 'GET', body, form } = opts;
   const headers = {};
   if (auth.token) headers.Authorization = `Bearer ${auth.token}`;
   if (body !== undefined) headers['Content-Type'] = 'application/json';

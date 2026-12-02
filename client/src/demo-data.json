@@ -1,0 +1,445 @@
+{
+ "settings": {
+  "about": "Software engineer with 7+ years of experience building web apps, APIs and microservices for banking, SaaS and public health. I'm not tied to one language or framework. I start with the problem, choose the right tools, and pick up a new stack quickly.\n\nMost of my recent work is in Node.js, NestJS, Laravel, React and Vue, deployed with Docker on AWS and Azure.",
+  "availability": "Open to remote and on-site roles",
+  "avatar": "",
+  "contactIntro": "Have a project, a role or a hard problem? Write to me. I read every message.",
+  "email": "nurbd830@gmail.com",
+  "footerNote": "Hand-built with NestJS, React and MySQL.",
+  "github": "https://github.com/furiousnur",
+  "heroIntro": "I build web apps, APIs and microservices for banking, SaaS and public health: from the database schema to the last pixel of the interface.",
+  "heroQuote": "Start with the problem. Choose the right tools.",
+  "linkedin": "https://linkedin.com/in/nuralam-bd",
+  "location": "Mohammadpur, Dhaka 1207",
+  "metaDescription": "Md. Nur Alam is a software engineer in Dhaka with 7+ years building web apps, APIs and microservices for banking, SaaS and public health.",
+  "monogram": "NA",
+  "name": "Md. Nur Alam",
+  "phone": "+880 1628-405001",
+  "resumeUrl": "",
+  "role": "Software Engineer",
+  "siteTitle": "Md. Nur Alam: Software Engineer",
+  "tagline": "Full-Stack · Microservices · Cloud",
+  "website": "https://nurofficial.live",
+  "yearsExperience": "7+"
+ },
+ "sections": [
+  {
+   "id": 1,
+   "key": "home",
+   "label": "Overview",
+   "heading": "",
+   "intro": "",
+   "icon": "grid",
+   "enabled": true,
+   "sortOrder": 1
+  },
+  {
+   "id": 2,
+   "key": "about",
+   "label": "About",
+   "heading": "A little about me",
+   "intro": "",
+   "icon": "user",
+   "enabled": true,
+   "sortOrder": 2
+  },
+  {
+   "id": 3,
+   "key": "experience",
+   "label": "Experience",
+   "heading": "Where I have worked",
+   "intro": "Seven years, five teams, one habit: ship work that lasts.",
+   "icon": "briefcase",
+   "enabled": true,
+   "sortOrder": 3
+  },
+  {
+   "id": 4,
+   "key": "projects",
+   "label": "Projects",
+   "heading": "Selected work",
+   "intro": "A few things I have built and am building.",
+   "icon": "box",
+   "enabled": true,
+   "sortOrder": 4
+  },
+  {
+   "id": 5,
+   "key": "skills",
+   "label": "Skills",
+   "heading": "Tools of the trade",
+   "intro": "Any stack, any language. These are the ones I've shipped with most.",
+   "icon": "tools",
+   "enabled": true,
+   "sortOrder": 5
+  },
+  {
+   "id": 6,
+   "key": "services",
+   "label": "What I do",
+   "heading": "What I can do for you",
+   "intro": "",
+   "icon": "spark",
+   "enabled": true,
+   "sortOrder": 6
+  },
+  {
+   "id": 7,
+   "key": "education",
+   "label": "Education",
+   "heading": "Education",
+   "intro": "",
+   "icon": "book",
+   "enabled": true,
+   "sortOrder": 7
+  },
+  {
+   "id": 8,
+   "key": "learning",
+   "label": "Learning",
+   "heading": "Currently learning",
+   "intro": "The lamp stays lit after hours.",
+   "icon": "compass",
+   "enabled": true,
+   "sortOrder": 8
+  },
+  {
+   "id": 9,
+   "key": "contact",
+   "label": "Contact",
+   "heading": "Send a letter",
+   "intro": "",
+   "icon": "mail",
+   "enabled": true,
+   "sortOrder": 9
+  }
+ ],
+ "experiences": [
+  {
+   "id": 1,
+   "role": "Programmer",
+   "company": "icddr,b",
+   "location": "Mohakhali, Dhaka",
+   "workMode": "On-site",
+   "startDate": "Feb 2026",
+   "endDate": "",
+   "current": true,
+   "highlights": [
+    "Build backend services and APIs for public health software.",
+    "Work with Laravel and Vue.js across several internal teams.",
+    "Own the staff attendance system end to end, from planning to release."
+   ],
+   "tech": [
+    "Laravel",
+    "Vue.js",
+    "MySQL"
+   ],
+   "visible": true,
+   "sortOrder": 1
+  },
+  {
+   "id": 2,
+   "role": "Sr. Software Engineer",
+   "company": "Amharc Tech",
+   "location": "Dublin, Ireland",
+   "workMode": "Remote",
+   "startDate": "Aug 2024",
+   "endDate": "Feb 2026",
+   "current": false,
+   "highlights": [
+    "Built NestJS services in a fully microservice-based system.",
+    "Delivered client projects with a Laravel backend and React.js frontend.",
+    "Built Service SaaS, an admin app for service businesses."
+   ],
+   "tech": [
+    "NestJS",
+    "Microservices",
+    "Laravel",
+    "React"
+   ],
+   "visible": true,
+   "sortOrder": 2
+  },
+  {
+   "id": 3,
+   "role": "Software Engineer",
+   "company": "Veefin Solutions",
+   "location": "Dhaka",
+   "workMode": "",
+   "startDate": "Mar 2022",
+   "endDate": "Jul 2024",
+   "current": false,
+   "highlights": [
+    "Helped build Veefin SCF, used by several banks in Bangladesh.",
+    "Built digital lending features as NestJS microservices.",
+    "Sped up apps with SQL tuning, caching and refactoring."
+   ],
+   "tech": [
+    "NestJS",
+    "Microservices",
+    "SQL"
+   ],
+   "visible": true,
+   "sortOrder": 3
+  },
+  {
+   "id": 4,
+   "role": "Software Engineer",
+   "company": "VISER X",
+   "location": "Dhaka",
+   "workMode": "",
+   "startDate": "Nov 2020",
+   "endDate": "Feb 2022",
+   "current": false,
+   "highlights": [
+    "Built web apps and REST APIs with Laravel, Vue.js and MySQL/MariaDB.",
+    "Integrated Stripe, PayPal, bKash and Google sign-in."
+   ],
+   "tech": [
+    "Laravel",
+    "Vue.js",
+    "Payments"
+   ],
+   "visible": true,
+   "sortOrder": 4
+  },
+  {
+   "id": 5,
+   "role": "Software Engineer",
+   "company": "Perky Rabbit",
+   "location": "Dhaka",
+   "workMode": "",
+   "startDate": "Sep 2019",
+   "endDate": "Nov 2020",
+   "current": false,
+   "highlights": [
+    "Joined as an intern; built Laravel and Vue.js modules."
+   ],
+   "tech": [
+    "Laravel",
+    "Vue.js"
+   ],
+   "visible": true,
+   "sortOrder": 5
+  }
+ ],
+ "projects": [
+  {
+   "id": 1,
+   "title": "Attendance System",
+   "status": "In progress",
+   "summary": "Staff attendance tracking at icddr,b, built with Laravel and Vue.js.",
+   "description": "I own this system end to end, from planning to release.",
+   "tech": [
+    "Laravel",
+    "Vue.js",
+    "MySQL"
+   ],
+   "liveUrl": null,
+   "repoUrl": null,
+   "image": null,
+   "featured": true,
+   "visible": true,
+   "sortOrder": 1
+  },
+  {
+   "id": 2,
+   "title": "Service SaaS",
+   "status": "",
+   "summary": "Admin platform for service businesses, built at Amharc Tech.",
+   "description": "",
+   "tech": [],
+   "liveUrl": null,
+   "repoUrl": null,
+   "image": null,
+   "featured": false,
+   "visible": true,
+   "sortOrder": 2
+  },
+  {
+   "id": 3,
+   "title": "Visa Country Matching",
+   "status": "",
+   "summary": "Matches users with countries that fit their visa needs.",
+   "description": "",
+   "tech": [],
+   "liveUrl": null,
+   "repoUrl": null,
+   "image": null,
+   "featured": false,
+   "visible": true,
+   "sortOrder": 3
+  },
+  {
+   "id": 4,
+   "title": "Veefin SCF",
+   "status": "In use by banks",
+   "summary": "Supply chain finance platform used by several banks in Bangladesh.",
+   "description": "Built digital lending features as NestJS microservices, and sped things up with SQL tuning and caching.",
+   "tech": [
+    "NestJS",
+    "Microservices",
+    "SQL"
+   ],
+   "liveUrl": null,
+   "repoUrl": null,
+   "image": null,
+   "featured": false,
+   "visible": true,
+   "sortOrder": 4
+  }
+ ],
+ "skills": [
+  {
+   "id": 1,
+   "name": "Languages",
+   "items": [
+    "TypeScript",
+    "JavaScript",
+    "PHP",
+    "SQL"
+   ],
+   "highlight": true,
+   "visible": true,
+   "sortOrder": 1
+  },
+  {
+   "id": 2,
+   "name": "Frameworks",
+   "items": [
+    "NestJS",
+    "Node.js",
+    "Laravel",
+    "React",
+    "Vue.js"
+   ],
+   "highlight": true,
+   "visible": true,
+   "sortOrder": 2
+  },
+  {
+   "id": 3,
+   "name": "Data",
+   "items": [
+    "PostgreSQL",
+    "MySQL",
+    "MariaDB",
+    "MongoDB"
+   ],
+   "highlight": false,
+   "visible": true,
+   "sortOrder": 3
+  },
+  {
+   "id": 4,
+   "name": "Cloud & DevOps",
+   "items": [
+    "AWS",
+    "Azure",
+    "Docker",
+    "Linux",
+    "GitHub Actions",
+    "GitLab CI",
+    "Jenkins"
+   ],
+   "highlight": false,
+   "visible": true,
+   "sortOrder": 4
+  },
+  {
+   "id": 5,
+   "name": "Tools",
+   "items": [
+    "Git",
+    "Jira",
+    "Swagger",
+    "Postman",
+    "SonarQube",
+    "JWT / OAuth2"
+   ],
+   "highlight": false,
+   "visible": true,
+   "sortOrder": 5
+  }
+ ],
+ "services": [
+  {
+   "id": 1,
+   "title": "Full-stack web apps",
+   "description": "From database to UI.",
+   "visible": true,
+   "sortOrder": 1
+  },
+  {
+   "id": 2,
+   "title": "Microservices & system design",
+   "description": "Scalable, easy-to-maintain services.",
+   "visible": true,
+   "sortOrder": 2
+  },
+  {
+   "id": 3,
+   "title": "API design & integrations",
+   "description": "REST, GraphQL, payments, OAuth.",
+   "visible": true,
+   "sortOrder": 3
+  },
+  {
+   "id": 4,
+   "title": "Database design & tuning",
+   "description": "Schemas, indexes, slow queries.",
+   "visible": true,
+   "sortOrder": 4
+  },
+  {
+   "id": 5,
+   "title": "Cloud, Docker & CI/CD",
+   "description": "Build, ship and run in production.",
+   "visible": true,
+   "sortOrder": 5
+  }
+ ],
+ "education": [
+  {
+   "id": 1,
+   "degree": "B.Sc. in Software Engineering",
+   "institution": "Daffodil International University",
+   "startYear": "2014",
+   "endYear": "2018",
+   "note": null,
+   "visible": true,
+   "sortOrder": 1
+  }
+ ],
+ "learning": [
+  {
+   "id": 1,
+   "title": "System Design",
+   "description": "Scaling, caching, queues and the trade-offs behind them.",
+   "visible": true,
+   "sortOrder": 1
+  },
+  {
+   "id": 2,
+   "title": "Software Architecture",
+   "description": "Domain-driven design, event-driven systems, CQRS, sagas.",
+   "visible": true,
+   "sortOrder": 2
+  },
+  {
+   "id": 3,
+   "title": "Database Internals",
+   "description": "Indexing, query plans, transactions, replication, sharding.",
+   "visible": true,
+   "sortOrder": 3
+  },
+  {
+   "id": 4,
+   "title": "AI Engineering & AWS",
+   "description": "LLM APIs, RAG, pgvector; AWS Solutions Architect prep.",
+   "visible": true,
+   "sortOrder": 4
+  }
+ ],
+ "messages": []
+}

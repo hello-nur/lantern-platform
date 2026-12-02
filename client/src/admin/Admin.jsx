@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
-import { api, auth } from '../api.js';
+import { api, auth, DEMO, SITE_TARGET, SITE_URL } from '../api.js';
 import Icon from '../icons.jsx';
 import LanternNav, { LanternLamp } from '../Lantern.jsx';
 import { Toast } from './Fields.jsx';
@@ -34,7 +34,7 @@ function useWide() {
 }
 
 function Login({ onIn }) {
-  const [v, setV] = useState({ email: '', password: '' });
+  const [v, setV] = useState(DEMO ? { email: 'demo@lantern.dev', password: 'preview' } : { email: '', password: '' });
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
   const submit = async (e) => {
@@ -58,6 +58,7 @@ function Login({ onIn }) {
         <div className="login-lamp"><LanternLamp /></div>
         <h1>Light the lamp</h1>
         <p>Sign in to manage your site.</p>
+        {DEMO ? <p className="demo-note">Preview: just press Sign in. Changes are saved in this browser only.</p> : null}
         <label>
           <span>Email</span>
           <input type="email" autoComplete="username" required value={v.email} onChange={(e) => setV({ ...v, email: e.target.value })} />
@@ -68,7 +69,7 @@ function Login({ onIn }) {
         </label>
         {err ? <p className="login-err" role="alert">{err}</p> : null}
         <button className="abtn abtn-brass wide" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
-        <a className="login-back" href="/">← Back to the site</a>
+        <a className="login-back" href={SITE_URL}>← Back to the site</a>
       </form>
     </div>
   );
@@ -118,7 +119,7 @@ export default function Admin() {
             <strong>Lantern</strong>
             <small>Admin</small>
           </div>
-          <a className="icon-btn aside-site" href="/" target="_blank" rel="noreferrer" aria-label="View site" title="View site"><Icon name="external" size={16} /></a>
+          <a className="icon-btn aside-site" href={SITE_URL} target={SITE_TARGET} rel="noreferrer" aria-label="View site" title="View site"><Icon name="external" size={16} /></a>
           <button className="icon-btn" onClick={logout} aria-label="Sign out" title="Sign out"><Icon name="logout" size={16} /></button>
         </div>
         <LanternNav
@@ -131,6 +132,12 @@ export default function Admin() {
         />
       </aside>
       <main className="amain">
+        {DEMO ? (
+          <p className="demo-bar">
+            Preview mode: your edits are saved in this browser only.
+            <button className="abtn abtn-quiet" onClick={async () => { (await import('../demo.js')).resetDemo(); location.reload(); }}>Reset content</button>
+          </p>
+        ) : null}
         <Routes>
           <Route index element={<Dashboard notify={notify} admin={admin} />} />
           <Route path="settings" element={<SettingsPage notify={notify} />} />

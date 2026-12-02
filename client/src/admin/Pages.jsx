@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { api } from '../api.js';
+import { api, SITE_TARGET, SITE_URL } from '../api.js';
 import Icon from '../icons.jsx';
 import { Field } from './Fields.jsx';
 import { RESOURCES, SETTINGS_GROUPS } from './schemas.js';
@@ -34,7 +34,7 @@ export function Dashboard({ notify, admin }) {
   return (
     <>
       <PageHead title={`Good to see you, ${(admin?.name || '').replace(/^md\.?\s*/i, '').split(' ')[0] || 'friend'}.`} intro="Everything on your site is edited from here.">
-        <a className="abtn" href="/" target="_blank" rel="noreferrer"><Icon name="external" size={15} /> View site</a>
+        <a className="abtn" href={SITE_URL} target={SITE_TARGET} rel="noreferrer"><Icon name="external" size={15} /> View site</a>
       </PageHead>
       <div className="tiles">
         {tiles.map(([icon, label, n, to]) => (
