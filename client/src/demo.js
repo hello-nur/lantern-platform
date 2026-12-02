@@ -3,6 +3,7 @@
 import seed from './demo-data.json';
 
 const KEY = 'lantern_demo_db_v3';
+const DEFAULT_LOGIN = { email: 'nurbd830@gmail.com', password: 'Lantern@2026' };
 const LIST = ['sections', 'experiences', 'projects', 'skills', 'services', 'education', 'learning'];
 let mem = null;
 
@@ -31,7 +32,8 @@ const clean = (body) => {
 };
 
 export function resetDemo() {
-  mem = structuredClone(seed);
+  const keep = { login: load().login, adminName: load().adminName, admin: load().admin };
+  mem = { ...structuredClone(seed), ...keep };
   save();
 }
 
@@ -60,16 +62,23 @@ export async function demoApi(path, { method = 'GET', body, form } = {}) {
   if (parts[0] === 'auth') {
     if (parts[1] === 'login') {
       // Preview login. This only guards the preview: edits never leave the visitor's browser.
-      if (String(body?.email).trim().toLowerCase() !== 'nurbd830@gmail.com' || body?.password !== 'Lantern@2026') {
+      const cred = db.login ?? DEFAULT_LOGIN;
+      if (String(body?.email).trim().toLowerCase() !== cred.email || body?.password !== cred.password) {
         fail(401, 'Wrong email or password');
       }
-      db.admin = { id: 1, email: body.email, name: db.settings.name };
+      db.admin = { id: 1, email: cred.email, name: db.adminName || db.settings.name };
       save();
       return { token: 'demo', admin: db.admin };
     }
     if (parts[1] === 'me') return db.admin ?? fail(401, 'Unauthorized');
     if (parts[1] === 'account') {
-      db.admin = { ...db.admin, name: body.name || db.admin.name, email: body.email || db.admin.email };
+      const cred = db.login ?? DEFAULT_LOGIN;
+      if (body?.currentPassword !== cred.password) fail(400, 'Current password is not correct');
+      if (body.newPassword && String(body.newPassword).length < 8) fail(400, 'New password needs at least 8 characters');
+      const email = String(body.email || cred.email).trim().toLowerCase();
+      db.login = { email, password: body.newPassword || cred.password };
+      db.adminName = body.name || db.admin?.name;
+      db.admin = { id: 1, email, name: db.adminName };
       save();
       return db.admin;
     }
