@@ -18,6 +18,8 @@ export const dbOptions = () => ({
   password: process.env.DB_PASSWORD || '',
   database: process.env.DB_NAME || 'portfolio',
   charset: 'utf8mb4',
+  // Cloud databases such as TiDB Cloud require an encrypted connection.
+  ssl: process.env.DB_SSL === 'true' ? { minVersion: 'TLSv1.2', rejectUnauthorized: true } : undefined,
   entities: ENTITIES,
   // Creates and updates the tables from the entities. Fine for a portfolio; turn off if you add migrations.
   synchronize: (process.env.DB_SYNC ?? 'true') === 'true',

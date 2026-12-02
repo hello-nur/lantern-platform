@@ -1,0 +1,33 @@
+# Render Blueprint: New → Blueprint → pick this repo.
+# The database lives elsewhere (e.g. TiDB Cloud Starter); fill in its details when Render asks.
+services:
+  - type: web
+    name: lantern-platform
+    runtime: node
+    plan: free
+    buildCommand: npm run setup && npm run build
+    startCommand: node server/dist/seed.js && npm start
+    healthCheckPath: /api/site
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "4000"
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_NAME
+        value: portfolio
+      - key: DB_SSL
+        value: "true"
+      - key: DB_SYNC
+        value: "true"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false

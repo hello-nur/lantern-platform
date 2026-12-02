@@ -73,6 +73,14 @@ You need Node 20+ and MySQL 8 (or MariaDB 10.6+).
 
 Run `npm run dev:server` in one terminal and `npm run dev:client` in another, then open `http://localhost:5173`. Vite sends `/api` and `/uploads` to the NestJS server on port 3000.
 
+## Free hosting: Render + TiDB Cloud
+
+1. **Database:** sign up at [tidbcloud.com](https://tidbcloud.com), create a free *Starter* (MySQL-compatible) instance, then run `CREATE DATABASE portfolio;` in its SQL editor. Note the host, port (4000), user and password from **Connect**.
+2. **App:** sign up at [render.com](https://render.com) with GitHub, choose **New → Blueprint**, pick this repo, and fill in `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `ADMIN_EMAIL` and `ADMIN_PASSWORD`.
+3. Render builds and starts the app at `https://lantern-platform-xxxx.onrender.com`. The admin panel is at `/admin`.
+
+On the free plan the app sleeps after 15 minutes without visitors and takes about a minute to wake up. Files uploaded in the admin panel are lost when it restarts, so put images you want to keep in `client/public/` and push them to GitHub.
+
 ## Run it with Docker
 
 ```bash
