@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { api, DEMO } from '../api.js';
+import { api } from '../api.js';
 import Icon from '../icons.jsx';
 import LanternNav, { LanternLamp } from '../Lantern.jsx';
 import './site.css';
@@ -477,7 +477,6 @@ export default function Site() {
         <footer className="foot">
           <LanternLamp className="foot-lamp" />
           <p>© {new Date().getFullYear()} {s.name}. {s.footerNote}</p>
-          {DEMO ? <a className="foot-admin" href="#admin">Open the admin panel →</a> : null}
         </footer>
       </main>
     </div>

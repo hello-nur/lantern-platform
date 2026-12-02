@@ -59,7 +59,10 @@ export async function demoApi(path, { method = 'GET', body, form } = {}) {
   // ---- auth ----
   if (parts[0] === 'auth') {
     if (parts[1] === 'login') {
-      if (!body?.email || !body?.password) fail(401, 'Wrong email or password');
+      // Preview login. This only guards the preview: edits never leave the visitor's browser.
+      if (String(body?.email).trim().toLowerCase() !== 'nurbd830@gmail.com' || body?.password !== 'Lantern@2026') {
+        fail(401, 'Wrong email or password');
+      }
       db.admin = { id: 1, email: body.email, name: db.settings.name };
       save();
       return { token: 'demo', admin: db.admin };

@@ -34,7 +34,7 @@ function useWide() {
 }
 
 function Login({ onIn }) {
-  const [v, setV] = useState(DEMO ? { email: 'demo@lantern.dev', password: 'preview' } : { email: '', password: '' });
+  const [v, setV] = useState({ email: '', password: '' });
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
   const submit = async (e) => {
@@ -58,7 +58,6 @@ function Login({ onIn }) {
         <div className="login-lamp"><LanternLamp /></div>
         <h1>Light the lamp</h1>
         <p>Sign in to manage your site.</p>
-        {DEMO ? <p className="demo-note">Preview: just press Sign in. Changes are saved in this browser only.</p> : null}
         <label>
           <span>Email</span>
           <input type="email" autoComplete="username" required value={v.email} onChange={(e) => setV({ ...v, email: e.target.value })} />
