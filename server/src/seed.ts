@@ -119,14 +119,14 @@ const projects: Partial<Project>[] = [
   {
     title: 'Service SaaS', status: '',
     summary: 'Admin platform for service businesses, built at Amharc Tech.',
-    description: '',
+    description: 'Runs the whole business in one place: attendance, employees and products. The company delivers engineering services across Europe, online and on-site, and every engineer has a profile that the company manages through the platform.',
     tech: [],
   },
   {
     title: 'Visa Country Matching', status: '',
-    summary: 'Matches users with countries that fit their visa needs.',
-    description: '',
-    tech: [],
+    summary: 'Matches a user\'s profile with the countries that suit it.',
+    description: 'Users fill in their profile once. When they search, the system compares that profile with each country\'s requirements and lists the countries that fit them, so they get the right list straight away and save time.',
+    tech: ['Laravel', 'Vue.js', 'MySQL'],
   },
   {
     title: 'Veefin SCF', status: 'In use by banks',
