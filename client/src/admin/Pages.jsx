@@ -100,6 +100,7 @@ export function SettingsPage({ notify }) {
       {SETTINGS_GROUPS.map((g) => (
         <section key={g.title} className="apanel">
           <h2>{g.title}</h2>
+          {g.note ? <p className="group-note">{g.note}</p> : null}
           <div className="form-grid">
             {g.fields.map((f) => (
               <Field key={f.name} f={f} value={values[f.name]} onChange={(v) => setValues({ ...values, [f.name]: v })} />

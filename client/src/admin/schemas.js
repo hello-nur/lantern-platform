@@ -141,6 +141,15 @@ export const SETTINGS_GROUPS = [
     ],
   },
   {
+    title: 'Personal details',
+    fields: [
+      { name: 'nationality', label: 'Nationality', half: true },
+      { name: 'dateOfBirth', label: 'Date of birth', placeholder: '7 March 1996', half: true },
+      { name: 'maritalStatus', label: 'Marital status', half: true },
+    ],
+    note: 'Shown in the About card. Leave a field empty to hide it from the site.',
+  },
+  {
     title: 'Links & résumé',
     fields: [
       { name: 'github', label: 'GitHub URL', half: true },

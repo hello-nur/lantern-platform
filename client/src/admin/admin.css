@@ -27,6 +27,7 @@
 .apanel.flush { padding: 0; overflow: hidden; }
 .apanel h2 { margin: 0 0 18px; font: 500 12px/1 var(--mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--brass); }
 .muted { color: var(--muted); }
+.group-note { margin: -8px 0 18px; color: var(--muted); font-size: 15px; }
 .pad { padding: 24px; margin: 0; }
 
 /* ---------- buttons ---------- */

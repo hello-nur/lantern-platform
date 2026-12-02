@@ -2,7 +2,7 @@
  "settings": {
   "about": "Software engineer with 7+ years of experience building web apps, APIs and microservices for banking, SaaS and public health. I'm not tied to one language or framework. I start with the problem, choose the right tools, and pick up a new stack quickly.\n\nMost of my recent work is in Node.js, NestJS, Laravel, React and Vue, deployed with Docker on AWS and Azure.",
   "availability": "Open to remote and on-site roles",
-  "avatar": "",
+  "avatar": "./avatar.jpg",
   "contactIntro": "Have a project, a role or a hard problem? Write to me. I read every message.",
   "email": "nurbd830@gmail.com",
   "footerNote": "Hand-built with NestJS, React and MySQL.",
@@ -15,12 +15,15 @@
   "monogram": "NA",
   "name": "Md. Nur Alam",
   "phone": "+880 1628-405001",
-  "resumeUrl": "",
+  "resumeUrl": "./Md_Nur_Alam_CV.pdf",
   "role": "Software Engineer",
   "siteTitle": "Md. Nur Alam: Software Engineer",
   "tagline": "Full-Stack · Microservices · Cloud",
   "website": "https://nurofficial.live",
-  "yearsExperience": "7+"
+  "yearsExperience": "7+",
+  "nationality": "Bangladeshi",
+  "dateOfBirth": "7 March 1996",
+  "maritalStatus": "Married"
  },
  "sections": [
   {
@@ -300,8 +303,7 @@
    "items": [
     "TypeScript",
     "JavaScript",
-    "PHP",
-    "SQL"
+    "PHP"
    ],
    "highlight": true,
    "visible": true,
@@ -325,10 +327,10 @@
    "id": 3,
    "name": "Data",
    "items": [
+    "SQL",
     "PostgreSQL",
     "MySQL",
-    "MariaDB",
-    "MongoDB"
+    "MariaDB"
    ],
    "highlight": false,
    "visible": true,

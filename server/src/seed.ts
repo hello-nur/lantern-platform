@@ -43,8 +43,11 @@ const settings: Record<string, string> = {
   linkedin: 'https://linkedin.com/in/nuralam-bd',
   github: 'https://github.com/furiousnur',
   website: 'https://nurofficial.live',
-  avatar: '',
-  resumeUrl: '',
+  avatar: '/avatar.jpg',
+  resumeUrl: '/Md_Nur_Alam_CV.pdf',
+  nationality: 'Bangladeshi',
+  dateOfBirth: '7 March 1996',
+  maritalStatus: 'Married',
   footerNote: 'Hand-built with NestJS, React and MySQL.',
   contactIntro: 'Have a project, a role or a hard problem? Write to me. I read every message.',
 };
@@ -137,9 +140,9 @@ const projects: Partial<Project>[] = [
 ];
 
 const skills: Partial<SkillGroup>[] = [
-  { name: 'Languages', items: ['TypeScript', 'JavaScript', 'PHP', 'SQL'], highlight: true },
+  { name: 'Languages', items: ['TypeScript', 'JavaScript', 'PHP'], highlight: true },
   { name: 'Frameworks', items: ['NestJS', 'Node.js', 'Laravel', 'React', 'Vue.js'], highlight: true },
-  { name: 'Data', items: ['PostgreSQL', 'MySQL', 'MariaDB', 'MongoDB'] },
+  { name: 'Data', items: ['SQL', 'PostgreSQL', 'MySQL', 'MariaDB'] },
   { name: 'Cloud & DevOps', items: ['AWS', 'Azure', 'Docker', 'Linux', 'GitHub Actions', 'GitLab CI', 'Jenkins'] },
   { name: 'Tools', items: ['Git', 'Jira', 'Swagger', 'Postman', 'SonarQube', 'JWT / OAuth2'] },
 ];

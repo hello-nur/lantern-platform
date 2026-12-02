@@ -134,6 +134,9 @@ function About({ s }) {
     ['mail', 'Email', s.email, s.email && `mailto:${s.email}`],
     ['phone', 'Phone', s.phone, s.phone && `tel:${s.phone.replace(/[^+\d]/g, '')}`],
     ['globe', 'Website', s.website?.replace(/^https?:\/\//, ''), s.website],
+    ['flag', 'Nationality', s.nationality],
+    ['calendar', 'Born', s.dateOfBirth],
+    ['heart', 'Marital status', s.maritalStatus],
   ].filter((f) => f[2]);
   return (
     <div className="about">

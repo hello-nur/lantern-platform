@@ -2,7 +2,7 @@
 // Built only with `npm run build:demo`; the real build talks to the NestJS server.
 import seed from './demo-data.json';
 
-const KEY = 'lantern_demo_db_v2';
+const KEY = 'lantern_demo_db_v3';
 const LIST = ['sections', 'experiences', 'projects', 'skills', 'services', 'education', 'learning'];
 let mem = null;
 
